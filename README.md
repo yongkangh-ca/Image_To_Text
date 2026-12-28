@@ -27,6 +27,9 @@ Double-click `Start Image To Text.bat`. The page opens at http://127.0.0.1:5105/
 Only the first start needs internet, to download the Python packages. The OCR models are
 inside them. Keep the black window open while you use the app, and close it to stop.
 
+For a Desktop shortcut with the app icon, double-click `Create desktop shortcut.bat` once.
+Do it again if you move the folder.
+
 ## Use
 
 1. Copy a picture, or take a screenshot with Win+Shift+S.
@@ -50,6 +53,8 @@ inside them. Keep the black window open while you use the app, and close it to s
 | `templates/`, `static/` | The page |
 | `tools/make_sample_picture.py` | Makes a sample picture: `uv run python tools/make_sample_picture.py sample.png` |
 | `tools/take_screenshot.py` | Makes the picture above: `uv run python tools/take_screenshot.py docs/screenshot.png` |
+| `tools/make_icon.py` | Draws the app icon: `uv run python tools/make_icon.py assets/app.ico` |
+| `tools/create_shortcut.ps1` | Makes the Desktop shortcut; `Create desktop shortcut.bat` runs it |
 | `tests/` | Automatic tests |
 
 ## Tests

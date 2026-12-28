@@ -14,6 +14,8 @@
 - `tools/make_sample_picture.py` makes the pictures that the tests use.
 - `tools/take_screenshot.py` makes `docs/screenshot.png` for the README. Run it again when the
   page looks different.
+- Windows cannot give a `.bat` file an icon, so `tools/create_shortcut.ps1` makes a shortcut
+  that has one. `tools/make_icon.py` draws `assets/app.ico`.
 - The hook in `.githooks/` runs the tests before a commit
   (`git config core.hooksPath .githooks`).
 - Scratch work goes in `draft/` (git-ignored); reusable scripts go in `tools/`.

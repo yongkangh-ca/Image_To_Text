@@ -4,6 +4,13 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-28 10:45 · Add an app icon and a Desktop shortcut
+
+- **What:** `assets/app.ico`, drawn by `tools/make_icon.py`, and
+  `Create desktop shortcut.bat`, which runs `tools/create_shortcut.ps1`.
+- **Why:** The user wanted an icon on the start file. Windows cannot give a `.bat` file its
+  own icon, so a shortcut with the icon opens it instead.
+
 ### 2026-12-28 10:42 · Add the MIT license
 
 - **What:** The file `LICENSE`, and a line about it in `README.md`.
