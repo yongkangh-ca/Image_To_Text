@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The only page of the app. static/js/main.js makes it work. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image To Text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Image To Text</h1>
+    <label class="file-button">
+      <span>Open picture</span>
+      <input type="file" id="picture-file" accept="image/jpeg,image/png,image/webp,image/bmp">
+    </label>
+    <button type="button" id="recognize-button" class="main-button" disabled>Recognize text</button>
+  </header>
+
+  <p id="message" class="message" role="status">Paste a picture with Ctrl+V to begin.</p>
+
+  <main>
+    <section class="picture-area" id="picture-area" aria-label="Picture">
+      <label class="paste-hint" id="paste-hint" for="picture-file">
+        <strong>Paste a picture here (Ctrl+V)</strong>
+        <span>You can also drop one, or click to choose a file.</span>
+        <span>Everything stays on this computer.</span>
+      </label>
+      <img id="picture" alt="The picture to read" hidden>
+    </section>
+
+    <section class="text-area" aria-label="Recognized text">
+      <div class="text-heading">
+        <label for="recognized-text">Text</label>
+        <button type="button" id="copy-button" disabled>Copy all</button>
+      </div>
+      <textarea id="recognized-text" spellcheck="false"
+        placeholder="The text appears here. You can correct it before you copy it."></textarea>
+    </section>
+  </main>
+</body>
+</html>

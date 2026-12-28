@@ -1,0 +1,14 @@
+# Scratch work, never committed (see CLAUDE.md)
+draft/
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private settings, logs and editor settings
+.env
+*.log
+.vscode/
+.claude/
