@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
-ICON_FILE = PROJECT_FOLDER / "assets" / "app.ico"
+ICON_FILE = PROJECT_FOLDER / "assets" / "image-to-text-white.ico"
 
 
 def run_powershell(*arguments):

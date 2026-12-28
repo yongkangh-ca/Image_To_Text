@@ -1,27 +1,30 @@
 /* The look of the page (index.html).
-   The idea: a picture lies on a dark desk, and its text goes onto a sheet of paper.
-   Yellow is the color of a highlighter pen. Only the main button and marks use it.
+   The idea: black and white, like print. The picture lies on a light gray desk, and its text
+   goes onto a white sheet. Black bars at the top and the bottom hold both together.
+   Yellow is a highlighter pen. It is only for the marks, never for buttons.
    light-dark(a, b) means: color a in light mode, color b when Windows is in dark mode. */
 
 :root {
   color-scheme: light dark;
-  /* The desk color is also in image_to_text/app_window.py (title bar) and tools/make_icon.py */
-  --desk: #0f4a52;
-  --desk-deep: #0a363d;
-  --desk-text: #e9f4f3;
-  --desk-quiet: #a9cbcb;
-  --marker: #ffe04a;
-  --marker-hover: #ffeb85;
-  --marker-text: #10292d;
-  --sheet: light-dark(#ffffff, #152022);
-  --ink: light-dark(#10292d, #e6eeee);
-  --quiet-ink: light-dark(#52686b, #9db1b3);
-  --line: light-dark(#d3dddd, #33474a);
+  /* The black of the bars is also in image_to_text/app_window.py (title bar)
+     and tools/make_icon.py (letter) */
+  --bar: #111111;
+  --bar-text: #ffffff;
+  --bar-quiet: #a6a6a6;
+  --bar-line: #5c5c5c;
+  /* The light desk color is also in image_to_text/app_window.py */
+  --desk: light-dark(#efefef, #1f1f1f);
+  --shadow: light-dark(#d2d2d2, #0d0d0d);
+  --sheet: light-dark(#ffffff, #2b2b2b);
+  --ink: light-dark(#111111, #f2f2f2);
+  --quiet-ink: light-dark(#5e5e5e, #b0b0b0);
   --error: light-dark(#b0301c, #ff9d8a);
+  --marker: #ffe04a;
+  --marker-text: #111111;
   /* The drawing on the empty desk is paper in both modes */
   --paper: #ffffff;
-  --paper-fold: #c9dcdb;
-  --paper-line: #a7bfc0;
+  --paper-fold: #dcdcdc;
+  --paper-line: #bdbdbd;
   --edge: clamp(16px, 2.6vw, 32px);
 }
 
@@ -42,46 +45,43 @@ body {
 
 /* ---------- Buttons ---------- */
 
+/* All buttons are on the black bars */
 button, .file-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--bar-line);
   border-radius: 8px;
   background: transparent;
-  color: inherit;
+  color: var(--bar-text);
   font: inherit;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
-button:hover:enabled { border-color: currentcolor; }
-button:disabled { color: var(--quiet-ink); cursor: default; opacity: 0.6; }
-:focus-visible, .file-button:focus-within { outline: 3px solid var(--marker); outline-offset: 2px; }
-.sheet button:focus-visible { outline-color: var(--ink); }
+button:hover:enabled, .file-button:hover { border-color: var(--bar-text); }
+:focus-visible, .file-button:focus-within { outline: 3px solid var(--bar-text); outline-offset: 3px; }
 
-.main-button { padding: 0 28px; border: 0; background: var(--marker); color: var(--marker-text); }
-.main-button:hover:enabled { background: var(--marker-hover); }
-.main-button:disabled { background: var(--desk-deep); color: var(--desk-quiet); opacity: 1; }
+.main-button { padding: 0 28px; border-color: var(--bar-text); background: var(--bar-text); color: var(--bar); }
+.main-button:hover:enabled { background: #dedede; }
+button:disabled { border-color: #333333; background: transparent; color: #8c8c8c; cursor: default; }
 
-.file-button { position: relative; border-color: var(--desk-quiet); }
-.file-button:hover { border-color: var(--desk-text); background: var(--desk-deep); }
+.file-button { position: relative; }
 /* Hidden from the eye, but the keyboard can still reach it */
 .file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- The desk with the picture ---------- */
 
 /* min-height: 0 lets the picture scroll inside, instead of making the page longer */
-.desk { display: flex; flex-direction: column; min-height: 0; background: var(--desk); color: var(--desk-text); }
-.desk-surface { flex: 1; display: flex; min-height: 0; padding: var(--edge); overflow: auto; scrollbar-color: var(--desk-quiet) transparent; }
-.desk.is-drop-target .desk-surface { outline: 3px dashed var(--marker); outline-offset: -12px; }
-.desk-buttons { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px var(--edge); background: var(--desk-deep); }
-.desk-buttons .main-button:disabled { background: var(--desk); }
+.desk { display: flex; flex-direction: column; min-height: 0; background: var(--desk); }
+.desk-surface { flex: 1; display: flex; min-height: 0; padding: var(--edge); overflow: auto; scrollbar-color: var(--quiet-ink) transparent; }
+.desk.is-drop-target .desk-surface { outline: 3px dashed var(--ink); outline-offset: -12px; }
+.desk-buttons { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px var(--edge); background: var(--bar); }
 
 /* "margin: auto" centers a small picture, but lets a tall one start at the top */
-.picture-frame { position: relative; margin: auto; overflow: hidden; background: var(--paper); box-shadow: 8px 8px 0 var(--desk-deep); }
+.picture-frame { position: relative; margin: auto; overflow: hidden; background: var(--paper); box-shadow: 6px 6px 0 var(--shadow); }
 .picture-frame img { display: block; max-width: 100%; }
 
 /* While the app reads, a marker line moves down over the picture */
@@ -98,27 +98,28 @@ button:disabled { color: var(--quiet-ink); cursor: default; opacity: 0.6; }
   .picture-frame.is-reading::after { animation: none; }
 }
 
-.paste-hint { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; color: var(--desk-quiet); text-align: center; cursor: pointer; }
-.paste-hint strong { color: var(--desk-text); font: 600 32px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+.paste-hint { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; color: var(--quiet-ink); text-align: center; cursor: pointer; }
+.paste-hint strong { color: var(--ink); font: 600 32px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
 .paste-drawing { width: min(100%, 340px); margin-bottom: 8px; }
 .paste-keys { display: flex; gap: 6px; }
 kbd {
   min-width: 36px;
   padding: 3px 10px;
   border-radius: 6px;
-  background: var(--desk-text);
-  box-shadow: 0 3px 0 var(--desk-quiet);
-  color: var(--desk-deep);
+  border: 1px solid var(--shadow);
+  background: var(--sheet);
+  box-shadow: 0 2px 0 var(--shadow);
+  color: var(--ink);
   font: 600 15px/1.6 "Segoe UI", sans-serif;
 }
 
-.drawing-shadow { fill: var(--desk-deep); }
+.drawing-shadow { fill: var(--shadow); }
 .drawing-paper { fill: var(--paper); }
 .drawing-fold { fill: var(--paper-fold); }
 .drawing-line { fill: var(--paper-line); }
 .drawing-title { fill: var(--marker-text); }
 .drawing-marker { fill: var(--marker); }
-.drawing-pen-neck { fill: var(--marker-text); }
+.drawing-pen-neck { fill: light-dark(#111111, #b0b0b0); }
 .drawing-pen-shade { fill: #e3b91f; }
 
 /* ---------- The sheet with the text ---------- */
@@ -138,12 +139,12 @@ textarea {
   font-size: 17px;
   line-height: 1.75;
   resize: none;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--quiet-ink) transparent;
 }
 textarea::placeholder { color: var(--quiet-ink); }
 textarea::selection { background: var(--marker); color: var(--marker-text); }
-.sheet-buttons { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--edge); border-top: 1px solid var(--line); }
-.sheet-buttons span { color: var(--quiet-ink); font-size: 14px; }
+.sheet-buttons { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--edge); background: var(--bar); }
+.sheet-buttons span { color: var(--bar-quiet); font-size: 14px; }
 
 /* ---------- Small windows ---------- */
 

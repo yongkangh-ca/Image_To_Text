@@ -4,6 +4,16 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-28 11:13 · Change the look to black and white
+
+- **What:** A light gray desk and a white sheet between black bars, white main button, and
+  yellow only for highlighter marks (`ui/style.css`). A new icon: a black T on white with a
+  yellow stroke. The icon file is now `assets/image-to-text-white.ico`, and
+  `tools/create_shortcut.ps1` tells the Desktop to draw the shortcut again.
+- **Why:** The user does not like green, and an all black version was too dark: they wanted
+  black together with white, and nothing flashy. The icon file has a new name because Windows
+  remembers icons by file name and kept showing the old one.
+
 ### 2026-12-28 10:57 · Give the app a new look and icon
 
 - **What:** The window is now a dark teal desk for the picture and a white sheet for the text,

@@ -55,7 +55,7 @@ first start. Do it again if you move the folder.
 | `tools/take_screenshot.py` | Makes the picture above: `uv run python tools/take_screenshot.py docs/screenshot.png` |
 | `tools/app_window_control.py` | Lets the tests and the screenshot tool use the real window |
 | `tools/window_picture.py` | Takes a picture of one window, for the screenshot tool |
-| `tools/make_icon.py` | Draws the app icon: `uv run python tools/make_icon.py assets/app.ico` |
+| `tools/make_icon.py` | Draws the app icon: `uv run python tools/make_icon.py assets/image-to-text-white.ico` |
 | `tools/create_shortcut.ps1` | Makes the Desktop shortcut; `Create desktop shortcut.bat` runs it |
 
 ## Tests

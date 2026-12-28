@@ -44,7 +44,8 @@ click Recognize   ui/python_calls.js    sends the file as base64 text
 - **OCR loads in the background**, so the window opens at once.
 - **An old answer never replaces a newer picture.** `main.js` checks that the picture is still
   the same when Python answers.
-- **The look is a desk and a sheet.** The picture lies on a dark teal desk, and the text goes
-  onto a sheet of paper. Yellow means "highlighter pen" and is only for the main button and
-  marks. The desk color is written in three places: `ui/style.css`, `app_window.py` and
-  `tools/make_icon.py`. Change them together; a test checks this.
+- **The look is black and white.** The picture lies on a light gray desk, its text goes onto a
+  white sheet, and black bars at the top and the bottom frame both. Yellow means "highlighter
+  pen" and is only for marks. The user does not want green, a mostly black window, or anything
+  flashy. Some colors are written in `ui/style.css`, `app_window.py` and `tools/make_icon.py`.
+  Change them together; a test checks this.

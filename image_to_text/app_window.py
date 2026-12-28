@@ -15,14 +15,14 @@ from image_to_text.page_bridge import PageBridge
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 PAGE_FILE = PROJECT_FOLDER / "ui" / "index.html"
-ICON_FILE = PROJECT_FOLDER / "assets" / "app.ico"
+ICON_FILE = PROJECT_FOLDER / "assets" / "image-to-text-white.ico"
 
 WINDOW_TITLE = "Image To Text"
 WINDOW_WIDTH = 1100
 WINDOW_HEIGHT = 720
 WINDOW_MIN_SIZE = (640, 480)
 # The same as --desk in ui/style.css, so the window does not flash while loading
-WINDOW_BACKGROUND_COLOR = "#0f4a52"
+WINDOW_BACKGROUND_COLOR = "#efefef"
 # Windows groups taskbar buttons by this name. Without our own name, the app
 # would share Python's taskbar button and show Python's icon.
 WINDOWS_APP_ID = "ImageToText.App"
@@ -31,8 +31,8 @@ WINDOWS_APP_ID = "ImageToText.App"
 DWM_TITLE_BAR_COLOR = 35
 DWM_TITLE_TEXT_COLOR = 36
 # Windows wants 0x00BBGGRR: blue, green, red, the reverse of HTML
-TITLE_BAR_COLOR = 0x00524A0F  # --desk in ui/style.css
-TITLE_TEXT_COLOR = 0x00F3F4E9  # --desk-text in ui/style.css
+TITLE_BAR_COLOR = 0x00111111  # --bar in ui/style.css
+TITLE_TEXT_COLOR = 0x00FFFFFF  # --bar-text in ui/style.css
 
 
 def run_app(**window_settings):
@@ -55,7 +55,7 @@ def run_app(**window_settings):
 
 
 def _color_title_bar(window):
-    """Give the title bar the color of the desk. Windows 10 ignores this, which is fine."""
+    """Make the title bar black, like the bar with the buttons. Windows 10 ignores this, which is fine."""
     window_handle = ctypes.c_void_p(window.native.Handle.ToInt64())
     for setting, color in (
         (DWM_TITLE_BAR_COLOR, TITLE_BAR_COLOR),

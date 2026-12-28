@@ -17,14 +17,14 @@ $ErrorActionPreference = 'Stop'
 $ProjectFolder = Split-Path -Parent $PSScriptRoot
 $PythonWindowedExe = Join-Path $ProjectFolder '.venv\Scripts\pythonw.exe'
 $MainScript = Join-Path $ProjectFolder 'app.py'
-$IconFile = Join-Path $ProjectFolder 'assets\app.ico'
+$IconFile = Join-Path $ProjectFolder 'assets\image-to-text-white.ico'
 $ShortcutPath = Join-Path $ShortcutFolder 'Image To Text.lnk'
 
 if (-not (Test-Path -LiteralPath $PythonWindowedExe)) {
     throw 'The app is not set up yet. Double-click "Start Image To Text.bat" once, then try again.'
 }
 if (-not (Test-Path -LiteralPath $IconFile)) {
-    throw 'assets\app.ico is missing. Run: uv run python tools/make_icon.py assets/app.ico, then try again.'
+    throw 'assets\image-to-text-white.ico is missing. Run: uv run python tools/make_icon.py assets/image-to-text-white.ico, then try again.'
 }
 
 $windowsShell = New-Object -ComObject WScript.Shell
@@ -37,5 +37,14 @@ $shortcut.WorkingDirectory = $ProjectFolder
 $shortcut.IconLocation = $IconFile + ',0'
 $shortcut.Description = 'Read the text in a picture, without internet'
 $shortcut.Save()
+
+# Windows remembers old icons. This tells the Desktop to draw the shortcut again.
+Add-Type -Namespace ImageToText -Name Shell -MemberDefinition @'
+[DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+public static extern void SHChangeNotify(int whatChanged, uint textKind, string path, IntPtr unused);
+'@
+$ItemWasUpdated = 0x2000
+$PathAsUnicodeText = 0x0005
+[ImageToText.Shell]::SHChangeNotify($ItemWasUpdated, $PathAsUnicodeText, $ShortcutPath, [IntPtr]::Zero)
 
 Write-Host "Shortcut created: $ShortcutPath"

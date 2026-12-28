@@ -14,7 +14,9 @@
 - `tools/take_screenshot.py` makes `docs/screenshot.png` for the README. Run it again when the
   page looks different.
 - Windows cannot give a `.bat` file an icon, so `tools/create_shortcut.ps1` makes a shortcut
-  that has one. `tools/make_icon.py` draws `assets/app.ico`.
+  that has one. `tools/make_icon.py` draws `assets/image-to-text-white.ico`.
+  Windows remembers icons by file name: when the picture changes, also change the file name,
+  or the Desktop keeps showing the old one.
 - The hook in `.githooks/` runs the tests before a commit
   (`git config core.hooksPath .githooks`).
 - Scratch work goes in `draft/` (git-ignored); reusable scripts go in `tools/`.
