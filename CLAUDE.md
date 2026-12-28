@@ -1,7 +1,9 @@
 # Notes for working on this project
 
-- Local Flask site. `app.py` has the web addresses, `image_to_text/` the logic,
-  `templates/` and `static/` the page (plain JavaScript modules, no build step).
+- Windows app, not a website: the user wants its own window, like the Video Downloader.
+  pywebview shows the page in `ui/` (plain JavaScript modules, no build step).
+  `image_to_text/app_window.py` makes the window, and `ui/python_calls.js` calls Python
+  through `image_to_text/page_bridge.py`.
 - The path of a picture: `picture_opener` turns the file into pixels, `text_reader` runs OCR,
   `text_layout` puts the pieces in reading order.
 - RapidOCR normally shrinks the long side to 2000 pixels. Then nothing in a long phone
@@ -10,7 +12,9 @@
 - Python and packages are managed with **uv**: `uv run ...`, `uv add ...`, never `pip`.
 - Every change must pass all tests: `uv run python tests/run_tests.py`.
   New tests go in `tests/test_*.py`. Test files run at the same time, so they must not
-  depend on each other. Browser tests use the installed Microsoft Edge.
+  depend on each other. `tests/test_window.py` uses the real window, outside the screen
+  (`tools/app_window_control.py`). In Playwright calls, never let an expression end in a
+  function: Playwright would call it.
 - `tools/make_sample_picture.py` makes the pictures that the tests use.
 - `tools/take_screenshot.py` makes `docs/screenshot.png` for the README. Run it again when the
   page looks different.

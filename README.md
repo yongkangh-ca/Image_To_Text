@@ -1,6 +1,6 @@
 # Image To Text
 
-An app on your own computer that reads the text in a picture (OCR).
+A Windows app that reads the text in a picture (OCR).
 Paste a picture, click one button, and copy the text. Pictures never leave the computer,
 and it works without internet.
 
@@ -15,7 +15,8 @@ and it works without internet.
 ## Install
 
 You need Windows, [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/getting-started/installation/), which
-installs Python and the packages for you.
+installs Python and the packages for you. The window needs the Microsoft Edge WebView2 Runtime,
+which Windows 11 already has.
 
 ```
 git clone https://github.com/yongkangh-ca/Image_To_Text.git
@@ -23,17 +24,17 @@ git clone https://github.com/yongkangh-ca/Image_To_Text.git
 
 ## Start
 
-Double-click `Start Image To Text.bat`. The page opens at http://127.0.0.1:5105/.
-Only the first start needs internet, to download the Python packages. The OCR models are
-inside them. Keep the black window open while you use the app, and close it to stop.
+Double-click `Start Image To Text.bat`. The app opens in its own window. The first start takes
+a few minutes and needs internet, to download the Python packages. The OCR models are inside
+them, so later starts need no internet.
 
-For a Desktop shortcut with the app icon, double-click `Create desktop shortcut.bat` once.
-Do it again if you move the folder.
+For a Desktop shortcut with the app icon, double-click `Create desktop shortcut.bat` after the
+first start. Do it again if you move the folder.
 
 ## Use
 
 1. Copy a picture, or take a screenshot with Win+Shift+S.
-2. Press Ctrl+V on the page. You can also drop a picture or click **Open picture**.
+2. Press Ctrl+V in the app. You can also drop a picture or click **Open picture**.
 3. Click **Recognize text**.
 4. Correct the text if needed, then click **Copy all**.
 
@@ -42,17 +43,20 @@ Do it again if you move the folder.
 - Text at the same height becomes one line. So on a page with two columns, the columns get
   mixed. Cut out one column at a time.
 - Handwriting and blurry pictures give more mistakes.
-- Limits for file size and picture size are in `image_to_text/config.py`.
+- The limit for the picture size is in `image_to_text/config.py`, for the file size in `ui/main.js`.
 
 ## Files
 
 | Place | What it does |
 |---|---|
-| `app.py` | Starts the site and connects web addresses to the logic |
-| `image_to_text/` | Opens the picture, reads it (OCR) and puts the lines in order |
-| `templates/`, `static/` | The page |
+| `app.py` | Starts the app |
+| `image_to_text/app_window.py` | Makes the window |
+| `image_to_text/` (the rest) | Opens the picture, reads it (OCR) and puts the lines in order |
+| `ui/` | What the window shows |
 | `tools/make_sample_picture.py` | Makes a sample picture: `uv run python tools/make_sample_picture.py sample.png` |
 | `tools/take_screenshot.py` | Makes the picture above: `uv run python tools/take_screenshot.py docs/screenshot.png` |
+| `tools/app_window_control.py` | Lets the tests and the screenshot tool use the real window |
+| `tools/window_picture.py` | Takes a picture of one window, for the screenshot tool |
 | `tools/make_icon.py` | Draws the app icon: `uv run python tools/make_icon.py assets/app.ico` |
 | `tools/create_shortcut.ps1` | Makes the Desktop shortcut; `Create desktop shortcut.bat` runs it |
 | `tests/` | Automatic tests |
@@ -60,15 +64,15 @@ Do it again if you move the folder.
 ## Tests
 
 Double-click `Run tests.bat`, or run `uv run python tests/run_tests.py`.
-The browser tests use Microsoft Edge, which comes with Windows.
+The window tests open the real app outside the screen, so you do not see it.
 
 ## Open source used
 
 - [RapidOCR](https://github.com/RapidAI/RapidOCR) with the PP-OCR models from
   [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR): finds and reads the text.
 - [ONNX Runtime](https://onnxruntime.ai/): runs the models.
-- [Flask](https://flask.palletsprojects.com/) and [Pillow](https://python-pillow.github.io/):
-  the local website, and opening pictures.
+- [pywebview](https://pywebview.flowrl.com/) and [Pillow](https://python-pillow.github.io/):
+  the window, and opening pictures.
 
 ## License
 

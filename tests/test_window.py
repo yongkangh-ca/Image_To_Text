@@ -1,10 +1,14 @@
-"""Uses the page like a person, in the Microsoft Edge that comes with Windows."""
+"""Uses the real app window like a person. The window opens outside the screen."""
 
 import base64
+import random
 
 import pytest
-from playwright.sync_api import expect, sync_playwright
+from conftest import save_as_bytes
+from PIL import Image
+from playwright.sync_api import expect
 
+from tools.app_window_control import IS_PYTHON_READY, open_controlled_app
 from tools.make_sample_picture import SAMPLE_LINES
 
 SAMPLE_TEXT = "\n".join(SAMPLE_LINES)
@@ -28,23 +32,25 @@ PASTE_SCRIPT = """({ selector, base64Picture, text }) => {
 
 
 @pytest.fixture(scope="module")
-def browser():
-    """One browser for all tests, because starting it is slow."""
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="msedge")
-        yield browser
-        browser.close()
+def app_page():
+    """One window for all tests, because starting it is slow."""
+    with open_controlled_app() as page:
+        yield page
 
 
 @pytest.fixture
-def page(browser, site_url):
-    # Each new page has its own empty profile, so tests cannot disturb each other
-    page = browser.new_page(viewport={"width": 1300, "height": 800})
+def page(app_page):
+    # A fresh page for each test, so tests cannot disturb each other
+    app_page.reload()
+    app_page.wait_for_function(IS_PYTHON_READY)
     page_errors = []
-    page.on("pageerror", lambda error: page_errors.append(str(error)))
-    page.goto(site_url, wait_until="networkidle")
-    yield page
-    page.close()
+
+    def remember_error(error):
+        page_errors.append(str(error))
+
+    app_page.on("pageerror", remember_error)
+    yield app_page
+    app_page.remove_listener("pageerror", remember_error)
     assert page_errors == []
 
 
@@ -88,17 +94,43 @@ def test_a_new_picture_removes_the_old_text(page, sample_file):
 
 
 def test_a_late_answer_for_an_old_picture_is_ignored(page, sample_file):
-    waiting_requests = []
-    page.route("**/api/recognize", lambda route: waiting_requests.append(route))
+    # Replace the call to Python with one that answers when the test says so
+    page.evaluate(
+        """() => {
+            window.pywebview.api.recognize_picture = () =>
+                new Promise((resolve) => { window.answerNow = resolve; });
+        }"""
+    )
     paste(page, sample_file)
-    with page.expect_request("**/api/recognize"):
-        page.click("#recognize-button")
+    page.click("#recognize-button")
+    page.wait_for_function("!!window.answerNow")
     paste(page, sample_file)
-    with page.expect_response("**/api/recognize"):
-        waiting_requests[0].fulfill(json={"text": "text of the old picture"})
-    # One more turn of the page's work, so a wrong result would be visible now
+    page.evaluate("window.answerNow({ text: 'text of the old picture' })")
+    # Give the page time to show a wrong result, if there is one
     page.evaluate("new Promise((resolve) => setTimeout(resolve, 100))")
     expect(page.locator("#recognized-text")).to_have_value("")
+    expect(page.locator("#recognize-button")).to_be_enabled()
+
+
+def test_a_broken_picture_shows_the_message_from_python(page):
+    paste(page, b"not a picture")
+    page.click("#recognize-button")
+    expect(page.locator("#message")).to_contain_text("could not be opened as a picture")
+
+
+def test_the_window_may_write_to_the_clipboard(page):
+    permission = page.evaluate(
+        "navigator.permissions.query({ name: 'clipboard-write' }).then((answer) => answer.state)"
+    )
+    assert permission == "granted"
+
+
+def test_a_big_picture_file_reaches_python(page):
+    # Random colors cannot be packed small, so this file has about 17 MB
+    noise = Image.frombytes("RGB", (2400, 2400), random.Random(1).randbytes(2400 * 2400 * 3))
+    paste(page, save_as_bytes(noise))
+    page.click("#recognize-button")
+    expect(page.locator("#message")).to_contain_text("ound", timeout=FIRST_RESULT_TIMEOUT_MS)
     expect(page.locator("#recognize-button")).to_be_enabled()
 
 

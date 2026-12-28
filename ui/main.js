@@ -1,7 +1,10 @@
 // Connects the parts of the page: getting a picture (paste, drop or file),
 // the Recognize button, and copying the text.
 
-import { recognizePicture } from "./server_requests.js";
+import { recognizePicture } from "./python_calls.js";
+
+const BYTES_PER_MEGABYTE = 1024 * 1024;
+const MAX_PICTURE_MEGABYTES = 40;
 
 const findElement = (id) => document.getElementById(id);
 const pictureArea = findElement("picture-area");
@@ -29,6 +32,10 @@ function setText(text) {
 function showPicture(file) {
   if (!file.type.startsWith("image/")) {
     showMessage("This file is not a picture. Please use a JPG, PNG, WebP or BMP file.", true);
+    return;
+  }
+  if (file.size > MAX_PICTURE_MEGABYTES * BYTES_PER_MEGABYTE) {
+    showMessage(`This file is too big. The limit is ${MAX_PICTURE_MEGABYTES} MB.`, true);
     return;
   }
   if (pictureImage.src) URL.revokeObjectURL(pictureImage.src);
@@ -59,7 +66,7 @@ function handlePaste(event) {
 }
 
 function handleDrop(event) {
-  // Without this, the browser would leave the page and open the file
+  // Without this, the window would leave the app and show only the file
   event.preventDefault();
   pictureArea.classList.remove("is-drop-target");
   const droppedFile = event.dataTransfer.files[0];
@@ -102,7 +109,7 @@ async function copyText() {
     showMessage("Copied. Paste it anywhere with Ctrl+V.");
   } catch {
     recognizedText.select();
-    showMessage("The browser did not allow copying. The text is selected: press Ctrl+C.", true);
+    showMessage("Windows did not allow copying. The text is selected: press Ctrl+C.", true);
   }
 }
 

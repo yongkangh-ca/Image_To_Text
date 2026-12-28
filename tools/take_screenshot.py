@@ -1,27 +1,22 @@
-"""Saves the picture of the page that README.md shows.
+"""Saves the picture of the app window that README.md shows.
 
-It starts its own copy of the app, so nothing has to be open. Example:
+Close the app first. The tool opens its own copy outside the screen. Example:
 uv run python tools/take_screenshot.py docs/screenshot.png
 """
 
 import io
 import sys
-import threading
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
-from werkzeug.serving import make_server
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app import app  # noqa: E402
+from image_to_text.app_window import WINDOW_TITLE  # noqa: E402
+from tools.app_window_control import open_controlled_app  # noqa: E402
 from tools.make_sample_picture import FONT_PATH  # noqa: E402
+from tools.window_picture import find_window, take_window_picture  # noqa: E402
 
-ANY_FREE_PORT = 0
-WINDOW_SIZE = {"width": 1200, "height": 640}
-# Two screen pixels per page pixel, so the letters look sharp in the README
-PIXEL_DENSITY = 2
 RESULT_TIMEOUT_MS = 30_000
 
 CARD_SIZE = (1000, 860)
@@ -61,29 +56,24 @@ def make_menu_card():
     return card
 
 
-def save_screenshot(site_url, output_path):
-    """Open the menu card in the app, read it, and save a picture of the page."""
+def save_screenshot(output_path):
+    """Open the menu card in the app, read it, and save a picture of the window."""
     file_in_memory = io.BytesIO()
     make_menu_card().save(file_in_memory, "PNG")
     menu_file = {"name": "menu.png", "mimeType": "image/png", "buffer": file_in_memory.getvalue()}
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="msedge")
-        page = browser.new_page(viewport=WINDOW_SIZE, device_scale_factor=PIXEL_DENSITY)
-        page.goto(site_url, wait_until="networkidle")
+    with open_controlled_app() as page:
         page.set_input_files("#picture-file", menu_file)
         page.click("#recognize-button")
         page.wait_for_selector("#copy-button:enabled", timeout=RESULT_TIMEOUT_MS)
-        page.screenshot(path=output_path)
-        browser.close()
+        take_window_picture(find_window(WINDOW_TITLE)).save(output_path)
 
 
 def main():
     if len(sys.argv) != 2:
         sys.exit("Say where to save it. Example: tools/take_screenshot.py docs/screenshot.png")
-    server = make_server("127.0.0.1", ANY_FREE_PORT, app, threaded=True)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    save_screenshot(f"http://127.0.0.1:{server.server_port}", sys.argv[1])
-    server.shutdown()
+    if find_window(WINDOW_TITLE):
+        sys.exit("Image To Text is open. Close its window first, then try again.")
+    save_screenshot(sys.argv[1])
     print(f"Saved the screenshot as {sys.argv[1]}")
 
 

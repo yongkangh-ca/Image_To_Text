@@ -6,8 +6,6 @@ internet, and the picture never leaves this computer.
 
 import threading
 
-from rapidocr import RapidOCR
-
 from image_to_text import config
 from image_to_text.text_layout import TextPiece, join_pieces
 
@@ -21,6 +19,9 @@ def load_ocr_engine():
     global _ocr_engine
     with _ocr_lock:
         if _ocr_engine is None:
+            # Loading this package is slow. Doing it here lets the window open first.
+            from rapidocr import RapidOCR
+
             _ocr_engine = RapidOCR(
                 params={
                     "Global.log_level": "error",

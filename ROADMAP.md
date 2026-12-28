@@ -4,6 +4,14 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-28 10:54 · Open the app in its own window
+
+- **What:** The app is now a Windows app made with pywebview (`image_to_text/app_window.py`).
+  The Flask website is gone, and the page moved to `ui/`. The shortcut starts the app without
+  a black console window. The tests use the real window, outside the screen.
+- **Why:** The user did not want a website in the browser, but a window of its own like the
+  Video Downloader. Lost on purpose: opening the page in a normal browser.
+
 ### 2026-12-28 10:45 · Add an app icon and a Desktop shortcut
 
 - **What:** `assets/app.ico`, drawn by `tools/make_icon.py`, and

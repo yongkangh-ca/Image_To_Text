@@ -14,18 +14,19 @@ def run_powershell(*arguments):
     return subprocess.run(command, check=True, capture_output=True, text=True).stdout
 
 
-def test_the_shortcut_opens_the_start_file_and_has_the_app_icon(tmp_path):
+def test_the_shortcut_starts_the_app_without_a_console_and_has_the_app_icon(tmp_path):
     script = PROJECT_FOLDER / "tools" / "create_shortcut.ps1"
     run_powershell("-File", str(script), "-ShortcutFolder", str(tmp_path))
     shortcut_path = tmp_path / "Image To Text.lnk"
     output = run_powershell(
         "-Command",
         f"$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut('{shortcut_path}');"
-        "$shortcut.TargetPath; $shortcut.IconLocation",
+        "$shortcut.TargetPath; $shortcut.Arguments; $shortcut.IconLocation",
     )
-    target_path, icon_location = output.splitlines()
-    assert Path(target_path) == PROJECT_FOLDER / "Start Image To Text.bat"
+    target_path, arguments, icon_location = output.splitlines()
+    assert Path(target_path) == PROJECT_FOLDER / ".venv" / "Scripts" / "pythonw.exe"
     assert Path(target_path).exists()
+    assert arguments == f'"{PROJECT_FOLDER / "app.py"}"'
     assert icon_location == f"{ICON_FILE},0"
 
 

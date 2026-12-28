@@ -1,11 +1,5 @@
-"""Settings that several files share. Change limits and the port here."""
+"""Limits for the size of pictures. The limit for the file size is in ui/main.js."""
 
-import os
-
-SERVER_HOST = "127.0.0.1"
-SERVER_PORT = int(os.environ.get("IMAGE_TO_TEXT_PORT", "5105"))
-
-MAX_UPLOAD_MEGABYTES = 40
 MAX_PICTURE_MEGAPIXELS = 60
 
 # Bigger pictures are made smaller before reading. This saves time and memory.

@@ -1,1 +1,1 @@
-"""The logic of Image To Text. app.py connects it to the page."""
+"""The logic of Image To Text. page_bridge.py connects it to the page."""
