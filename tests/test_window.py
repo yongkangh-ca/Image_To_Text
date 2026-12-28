@@ -2,6 +2,7 @@
 
 import base64
 import random
+import re
 
 import pytest
 from conftest import save_as_bytes
@@ -104,7 +105,9 @@ def test_a_late_answer_for_an_old_picture_is_ignored(page, sample_file):
     paste(page, sample_file)
     page.click("#recognize-button")
     page.wait_for_function("!!window.answerNow")
+    expect(page.locator("#picture-frame")).to_have_class(re.compile("is-reading"))
     paste(page, sample_file)
+    expect(page.locator("#picture-frame")).not_to_have_class(re.compile("is-reading"))
     page.evaluate("window.answerNow({ text: 'text of the old picture' })")
     # Give the page time to show a wrong result, if there is one
     page.evaluate("new Promise((resolve) => setTimeout(resolve, 100))")
@@ -143,6 +146,19 @@ def test_words_can_be_pasted_into_the_text_field(page, sample_file):
     was_handled_by_page = paste(page, sample_file, text="words", selector="#recognized-text")
     assert not was_handled_by_page
     expect(page.locator("#picture")).to_be_hidden()
+
+
+def test_everything_fits_in_the_smallest_window(page, sample_file):
+    page.set_viewport_size({"width": 620, "height": 440})
+    paste(page, sample_file)
+    for button in ("#recognize-button", "#copy-button"):
+        expect(page.locator(button)).to_be_in_viewport(ratio=1)
+    is_page_too_big = page.evaluate(
+        """document.documentElement.scrollWidth > innerWidth
+            || document.documentElement.scrollHeight > innerHeight"""
+    )
+    page.set_viewport_size({"width": 1084, "height": 680})
+    assert not is_page_too_big
 
 
 def test_a_picture_file_can_be_opened(page, sample_file):

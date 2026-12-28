@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- What the app window shows. main.js makes it work. -->
+<!-- What the app window shows. main.js makes it work, style.css gives it its look. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -9,35 +9,56 @@
   <script type="module" src="main.js"></script>
 </head>
 <body>
-  <header class="top-bar">
-    <h1>Image To Text</h1>
-    <label class="file-button">
-      <span>Open picture</span>
-      <input type="file" id="picture-file" accept="image/jpeg,image/png,image/webp,image/bmp">
-    </label>
-    <button type="button" id="recognize-button" class="main-button" disabled>Recognize text</button>
-  </header>
-
-  <p id="message" class="message" role="status">Paste a picture with Ctrl+V to begin.</p>
-
-  <main>
-    <section class="picture-area" id="picture-area" aria-label="Picture">
+  <!-- The desk: the picture lies here -->
+  <section class="desk" id="picture-area" aria-label="Picture">
+    <div class="desk-surface" id="desk-surface">
       <label class="paste-hint" id="paste-hint" for="picture-file">
-        <strong>Paste a picture here (Ctrl+V)</strong>
-        <span>You can also drop one, or click to choose a file.</span>
-        <span>Everything stays on this computer.</span>
+        <!-- A printed page, and a highlighter pen that marks one line of it -->
+        <svg class="paste-drawing" viewBox="0 0 340 230" aria-hidden="true">
+          <g transform="rotate(-5 140 120)">
+            <path class="drawing-shadow" d="M52 30h170v184H52z"/>
+            <path class="drawing-paper" d="M42 18h142l28 28v156H42z"/>
+            <path class="drawing-fold" d="M184 18l28 28h-28z"/>
+            <path class="drawing-title" d="M64 46h76v14H64z"/>
+            <path class="drawing-line" d="M64 80h124v8H64zM64 102h104v8H64zM64 158h118v8H64zM64 180h72v8H64z"/>
+            <path class="drawing-marker" d="M56 121l140-3 3 26-141 3z"/>
+            <path class="drawing-title" d="M64 129h112v9H64z"/>
+          </g>
+          <g transform="translate(200 124) rotate(-38)">
+            <path class="drawing-shadow" d="M22 -4h122v28H22z"/>
+            <path class="drawing-marker" d="M0 -5l16 -5v20L0 7z"/>
+            <path class="drawing-pen-neck" d="M14 -10l18 -7v34l-18 -7z"/>
+            <path class="drawing-marker" d="M32 -17h74v34H32z"/>
+            <path class="drawing-pen-shade" d="M32 5h74v12H32z"/>
+            <path class="drawing-pen-neck" d="M106 -17h30q8 0 8 8v18q0 8 -8 8h-30z"/>
+          </g>
+        </svg>
+        <strong>Paste a picture</strong>
+        <span class="paste-keys"><kbd>Ctrl</kbd> <kbd>V</kbd></span>
+        <span>or drop one here, or click to choose a file</span>
       </label>
-      <img id="picture" alt="The picture to read" hidden>
-    </section>
-
-    <section class="text-area" aria-label="Recognized text">
-      <div class="text-heading">
-        <label for="recognized-text">Text</label>
-        <button type="button" id="copy-button" disabled>Copy all</button>
+      <div class="picture-frame" id="picture-frame" hidden>
+        <img id="picture" alt="The picture to read">
       </div>
-      <textarea id="recognized-text" spellcheck="false"
-        placeholder="The text appears here. You can correct it before you copy it."></textarea>
-    </section>
+    </div>
+    <div class="desk-buttons">
+      <button type="button" id="recognize-button" class="main-button" disabled>Recognize text</button>
+      <label class="file-button">
+        <span>Open picture</span>
+        <input type="file" id="picture-file" accept="image/jpeg,image/png,image/webp,image/bmp">
+      </label>
+    </div>
+  </section>
+
+  <!-- The sheet: the text appears here -->
+  <main class="sheet">
+    <h1 id="message" role="status">Your text will appear here.</h1>
+    <textarea id="recognized-text" aria-label="Recognized text" spellcheck="false"
+      placeholder="You can correct the text here before you copy it."></textarea>
+    <div class="sheet-buttons">
+      <span>Everything stays on this computer.</span>
+      <button type="button" id="copy-button" disabled>Copy all</button>
+    </div>
   </main>
 </body>
 </html>

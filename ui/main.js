@@ -8,6 +8,7 @@ const MAX_PICTURE_MEGABYTES = 40;
 
 const findElement = (id) => document.getElementById(id);
 const pictureArea = findElement("picture-area");
+const pictureFrame = findElement("picture-frame");
 const pictureImage = findElement("picture");
 const pictureFileInput = findElement("picture-file");
 const recognizeButton = findElement("recognize-button");
@@ -41,9 +42,10 @@ function showPicture(file) {
   if (pictureImage.src) URL.revokeObjectURL(pictureImage.src);
   currentPicture = file;
   pictureImage.src = URL.createObjectURL(file);
-  pictureImage.hidden = false;
+  pictureFrame.hidden = false;
+  pictureFrame.classList.remove("is-reading");
   findElement("paste-hint").hidden = true;
-  pictureArea.scrollTop = 0;
+  findElement("desk-surface").scrollTop = 0;
   // The old text belongs to the old picture
   setText("");
   recognizeButton.disabled = false;
@@ -78,6 +80,7 @@ function handleDrop(event) {
 async function recognizeCurrentPicture() {
   const picture = currentPicture;
   recognizeButton.disabled = true;
+  pictureFrame.classList.add("is-reading");
   showMessage("Reading the text...");
   try {
     const text = await recognizePicture(picture);
@@ -86,8 +89,11 @@ async function recognizeCurrentPicture() {
   } catch (problem) {
     if (picture === currentPicture) showMessage(problem.message, true);
   } finally {
-    // For a newer picture, showPicture() has already turned the button on
-    if (picture === currentPicture) recognizeButton.disabled = false;
+    // For a newer picture, showPicture() has already done this
+    if (picture === currentPicture) {
+      recognizeButton.disabled = false;
+      pictureFrame.classList.remove("is-reading");
+    }
   }
 }
 

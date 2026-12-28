@@ -21,17 +21,24 @@ WINDOW_TITLE = "Image To Text"
 WINDOW_WIDTH = 1100
 WINDOW_HEIGHT = 720
 WINDOW_MIN_SIZE = (640, 480)
-# The same as --page in ui/style.css, so the window does not flash while loading
-WINDOW_BACKGROUND_COLOR = "#f4f5f7"
+# The same as --desk in ui/style.css, so the window does not flash while loading
+WINDOW_BACKGROUND_COLOR = "#0f4a52"
 # Windows groups taskbar buttons by this name. Without our own name, the app
 # would share Python's taskbar button and show Python's icon.
 WINDOWS_APP_ID = "ImageToText.App"
+
+# Numbers of two settings in DWM (the part of Windows that draws window frames)
+DWM_TITLE_BAR_COLOR = 35
+DWM_TITLE_TEXT_COLOR = 36
+# Windows wants 0x00BBGGRR: blue, green, red, the reverse of HTML
+TITLE_BAR_COLOR = 0x00524A0F  # --desk in ui/style.css
+TITLE_TEXT_COLOR = 0x00F3F4E9  # --desk-text in ui/style.css
 
 
 def run_app(**window_settings):
     """Open the window and wait until it is closed. Tests use the settings to place it."""
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(WINDOWS_APP_ID)
-    webview.create_window(
+    window = webview.create_window(
         WINDOW_TITLE,
         url=str(PAGE_FILE),
         js_api=PageBridge(),
@@ -41,6 +48,20 @@ def run_app(**window_settings):
         background_color=WINDOW_BACKGROUND_COLOR,
         **window_settings,
     )
+    window.events.shown += lambda: _color_title_bar(window)
     # Load the OCR models now, so the first picture does not have to wait for them
     threading.Thread(target=text_reader.load_ocr_engine, daemon=True).start()
     webview.start(icon=str(ICON_FILE))
+
+
+def _color_title_bar(window):
+    """Give the title bar the color of the desk. Windows 10 ignores this, which is fine."""
+    window_handle = ctypes.c_void_p(window.native.Handle.ToInt64())
+    for setting, color in (
+        (DWM_TITLE_BAR_COLOR, TITLE_BAR_COLOR),
+        (DWM_TITLE_TEXT_COLOR, TITLE_TEXT_COLOR),
+    ):
+        color_value = ctypes.c_int(color)
+        ctypes.windll.dwmapi.DwmSetWindowAttribute(
+            window_handle, setting, ctypes.byref(color_value), ctypes.sizeof(color_value)
+        )

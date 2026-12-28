@@ -45,21 +45,18 @@ first start. Do it again if you move the folder.
 - Handwriting and blurry pictures give more mistakes.
 - The limit for the picture size is in `image_to_text/config.py`, for the file size in `ui/main.js`.
 
-## Files
+## For developers
+
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how the program is built. Helper scripts:
 
 | Place | What it does |
 |---|---|
-| `app.py` | Starts the app |
-| `image_to_text/app_window.py` | Makes the window |
-| `image_to_text/` (the rest) | Opens the picture, reads it (OCR) and puts the lines in order |
-| `ui/` | What the window shows |
 | `tools/make_sample_picture.py` | Makes a sample picture: `uv run python tools/make_sample_picture.py sample.png` |
 | `tools/take_screenshot.py` | Makes the picture above: `uv run python tools/take_screenshot.py docs/screenshot.png` |
 | `tools/app_window_control.py` | Lets the tests and the screenshot tool use the real window |
 | `tools/window_picture.py` | Takes a picture of one window, for the screenshot tool |
 | `tools/make_icon.py` | Draws the app icon: `uv run python tools/make_icon.py assets/app.ico` |
 | `tools/create_shortcut.ps1` | Makes the Desktop shortcut; `Create desktop shortcut.bat` runs it |
-| `tests/` | Automatic tests |
 
 ## Tests
 

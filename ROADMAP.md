@@ -4,6 +4,16 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-28 10:57 · Give the app a new look and icon
+
+- **What:** The window is now a dark teal desk for the picture and a white sheet for the text,
+  with highlighter yellow for the main button (`ui/index.html`, `ui/style.css`). The title bar
+  has the desk color, a marker line moves over the picture while the app reads, and the sheet
+  is dark when Windows is in dark mode. `tools/make_icon.py` draws a new icon in the same
+  style. `ARCHITECTURE.md` now explains how the program is built.
+- **Why:** The user wanted a nicer layout, icon and overall look. The heading "Image To Text"
+  inside the window is gone on purpose, because the title bar already says it.
+
 ### 2026-12-28 10:54 · Open the app in its own window
 
 - **What:** The app is now a Windows app made with pywebview (`image_to_text/app_window.py`).

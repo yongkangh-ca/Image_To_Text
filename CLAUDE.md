@@ -1,13 +1,8 @@
 # Notes for working on this project
 
+- Read `ARCHITECTURE.md` first: the parts, how they work together, and the decisions that must
+  not be broken. Update it when files are added, moved or deleted.
 - Windows app, not a website: the user wants its own window, like the Video Downloader.
-  pywebview shows the page in `ui/` (plain JavaScript modules, no build step).
-  `image_to_text/app_window.py` makes the window, and `ui/python_calls.js` calls Python
-  through `image_to_text/page_bridge.py`.
-- The path of a picture: `picture_opener` turns the file into pixels, `text_reader` runs OCR,
-  `text_layout` puts the pieces in reading order.
-- RapidOCR normally shrinks the long side to 2000 pixels. Then nothing in a long phone
-  screenshot can be read, so `text_reader` raises that limit. Do not remove it.
 - Pictures stay in memory only. Do not write them to disk or send them to another service.
 - Python and packages are managed with **uv**: `uv run ...`, `uv add ...`, never `pip`.
 - Every change must pass all tests: `uv run python tests/run_tests.py`.
