@@ -4,6 +4,12 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-28 10:42 · Add the MIT license
+
+- **What:** The file `LICENSE`, and a line about it in `README.md`.
+- **Why:** The repository is public, but without a license nobody else may use the code.
+  The user chose MIT, the same as in LAN_Share and llama-studio.
+
 ### 2026-12-28 10:42 · Add the first version of Image To Text
 
 - **What:** A local website that reads the text in a pasted picture (OCR), with a Recognize

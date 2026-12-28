@@ -64,3 +64,7 @@ The browser tests use Microsoft Edge, which comes with Windows.
 - [ONNX Runtime](https://onnxruntime.ai/): runs the models.
 - [Flask](https://flask.palletsprojects.com/) and [Pillow](https://python-pillow.github.io/):
   the local website, and opening pictures.
+
+## License
+
+[MIT](LICENSE)
